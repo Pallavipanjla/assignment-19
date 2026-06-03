@@ -1,0 +1,84 @@
+<div class="card filter-card mb-4">
+  <div class="card-body">
+    <div class="row align-items-center g-3">
+      <div class="col-md-4">
+        <label class="filter-label">SEARCH</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input type="text" class="form-control" [(ngModel)]="searchText" placeholder="Name, email, dept...">
+        </div>
+      </div>
+      <div class="col-md-3 ms-auto">
+        <label class="filter-label">DEPARTMENT</label>
+        <select class="form-select" [(ngModel)]="selectedDepartment">
+          <option *ngFor="let d of departments" [value]="d">{{ d === 'All' ? 'All Departments' : d }}</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="filter-label">GENDER</label>
+        <select class="form-select" [(ngModel)]="selectedGender">
+          <option *ngFor="let g of genders" [value]="g">{{ g }}</option>
+        </select>
+      </div>
+      <div class="col-md-1 d-flex align-items-end">
+        <button class="btn btn-outline-secondary w-100" (click)="clearFilters()">
+          <i class="bi bi-x-lg"></i> Clear
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card table-card">
+  <div class="card-body p-0">
+    <table class="table table-hover emp-table mb-0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>EMPLOYEE</th>
+          <th>DEPARTMENT</th>
+          <th>DESIGNATION</th>
+          <th>SALARY</th>
+          <th>AGE</th>
+          <th>GENDER</th>
+          <th>ACTIONS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of employees | employeeSearch: searchText : selectedDepartment : selectedGender; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>
+            <div class="emp-info">
+              <img [src]="emp.profileImage" class="emp-avatar" [alt]="emp.employeeName" onerror="this.src='https://ui-avatars.com/api/?name=' + this.alt">
+              <div>
+                <div class="emp-name">{{ emp.employeeName }}</div>
+                <div class="emp-email">{{ emp.email }}</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="dept-badge">{{ emp.department }}</span></td>
+          <td>{{ emp.designation }}</td>
+          <td>
+            <div class="salary-label">ANNUAL</div>
+            <div [appHighlightSalary]="emp.salary">₹{{ emp.salary | number }}</div>
+          </td>
+          <td>{{ emp.age }}</td>
+          <td>
+            <span class="gender-badge" [ngClass]="emp.gender === 'Female' ? 'female' : 'male'">{{ emp.gender }}</span>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-icon" (click)="onEdit(emp.id)" title="Edit">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button class="btn btn-sm btn-icon text-danger" (click)="onDelete(emp.id)" title="Delete">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="(employees | employeeSearch: searchText : selectedDepartment : selectedGender).length === 0">
+          <td colspan="8" class="text-center py-4 text-muted">No employees found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

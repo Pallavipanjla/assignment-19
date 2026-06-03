@@ -1,0 +1,53 @@
+{
+  "employees": [
+    {
+      "id": "1",
+      "employeeName": "Advik",
+      "department": "HR",
+      "designation": "HR Manager",
+      "salary": 720000,
+      "age": 35,
+      "gender": "Male",
+      "email": "advik@gmail.com",
+      "phone": "9876543210",
+      "profileImage": "https://randomuser.me/api/portraits/men/1.jpg"
+    },
+    {
+      "id": "2",
+      "employeeName": "Aman",
+      "department": "Engineering",
+      "designation": "DevOps Engineer",
+      "salary": 880000,
+      "age": 32,
+      "gender": "Male",
+      "email": "aman@gmail.com",
+      "phone": "9876543211",
+      "profileImage": "https://randomuser.me/api/portraits/men/2.jpg"
+    },
+    {
+      "id": "3",
+      "employeeName": "Arjun",
+      "department": "Sales",
+      "designation": "Sales Manager",
+      "salary": 780000,
+      "age": 34,
+      "gender": "Male",
+      "email": "arjun@gmail.com",
+      "phone": "9876543212",
+      "profileImage": "https://randomuser.me/api/portraits/men/3.jpg"
+    },
+    {
+      "id": "4",
+      "employeeName": "Meena",
+      "department": "Marketing",
+      "designation": "Brand Manager",
+      "salary": 670000,
+      "age": 27,
+      "gender": "Female",
+      "email": "meena@gmail.com",
+      "phone": "9876543213",
+      "profileImage": "https://randomuser.me/api/portraits/women/1.jpg"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

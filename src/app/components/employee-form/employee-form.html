@@ -1,0 +1,164 @@
+<div class="row g-4">
+  <div class="col-lg-8">
+    <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+
+      <div class="card form-card mb-4">
+        <div class="card-body">
+          <div class="section-label">
+            <i class="bi bi-person-lines-fill"></i> PERSONAL INFORMATION
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Full Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" formControlName="employeeName" placeholder="e.g. Priya Sharma">
+            <div *ngIf="f['employeeName'].touched && f['employeeName'].errors" class="text-danger small mt-1">
+              <span *ngIf="f['employeeName'].errors['required']">Name is required.</span>
+              <span *ngIf="f['employeeName'].errors['minlength']">Minimum 3 characters required.</span>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Age <span class="text-danger">*</span></label>
+              <input type="number" class="form-control" formControlName="age" placeholder="18 - 65">
+              <div *ngIf="f['age'].touched && f['age'].errors" class="text-danger small mt-1">
+                <span *ngIf="f['age'].errors['required']">Age is required.</span>
+                <span *ngIf="f['age'].errors['min'] || f['age'].errors['max']">Age must be 18 to 65.</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Gender <span class="text-danger">*</span></label>
+              <select class="form-select" formControlName="gender" title="gender">
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+              <div *ngIf="f['gender'].touched && f['gender'].errors" class="text-danger small mt-1">
+                Gender is required.
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Email Address <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" class="form-control" formControlName="email" placeholder="name@company.com">
+              </div>
+              <div *ngIf="f['email'].touched && f['email'].errors" class="text-danger small mt-1">
+                <span *ngIf="f['email'].errors['required']">Email is required.</span>
+                <span *ngIf="f['email'].errors['email']">Enter a valid email.</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Phone <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text">+91</span>
+                <input type="text" class="form-control" formControlName="phone" placeholder="10-digit mobile">
+              </div>
+              <div *ngIf="f['phone'].touched && f['phone'].errors" class="text-danger small mt-1">
+                <span *ngIf="f['phone'].errors['required']">Phone is required.</span>
+                <span *ngIf="f['phone'].errors['pattern']">Enter a valid 10-digit number.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card form-card">
+        <div class="card-body">
+          <div class="section-label">
+            <i class="bi bi-briefcase-fill"></i> JOB INFORMATION
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Department <span class="text-danger">*</span></label>
+              <select class="form-select" formControlName="department" (change)="onDepartmentChange()" title="department">
+                <option value="">Select department</option>
+                <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+              </select>
+              <div *ngIf="f['department'].touched && f['department'].errors" class="text-danger small mt-1">
+                Department is required.
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Designation <span class="text-danger">*</span></label>
+              <select class="form-select" formControlName="designation" title="designation">
+                <option value="">{{ f['department'].value ? 'Select designation' : 'Select dept first' }}</option>
+                <option *ngFor="let d of availableDesignations" [value]="d">{{ d }}</option>
+              </select>
+              <div *ngIf="f['designation'].touched && f['designation'].errors" class="text-danger small mt-1">
+                Designation is required.
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Annual Salary (₹) <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text">₹</span>
+              <input type="number" class="form-control" formControlName="salary" placeholder="Salary">
+            </div>
+            <div *ngIf="f['salary'].touched && f['salary'].errors" class="text-danger small mt-1">
+              <span *ngIf="f['salary'].errors['required']">Salary is required.</span>
+              <span *ngIf="f['salary'].errors['min']">Salary must be greater than 0.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-end gap-2 mt-4">
+        <button type="button" class="btn btn-outline-secondary" (click)="onReset()">
+          <i class="bi bi-arrow-counterclockwise"></i> Reset
+        </button>
+        <button type="button" class="btn btn-outline-danger" (click)="onCancel()">
+          <i class="bi bi-x-lg"></i> Cancel
+        </button>
+        <button type="submit" class="btn btn-primary-custom">
+          <i class="bi bi-person-plus-fill"></i> {{ isEditMode ? 'Update Employee' : 'Add Employee' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card form-card">
+      <div class="card-header-custom">
+        <i class="bi bi-image"></i> Profile Photo
+      </div>
+      <div class="card-body text-center">
+        <div class="profile-preview mb-3">
+
+  <img
+    *ngIf="employeeForm.get('profileImage')?.value"
+    [src]="employeeForm.get('profileImage')?.value"
+    class="profile-img-preview"
+    alt="Profile">
+
+  <div
+    *ngIf="!employeeForm.get('profileImage')?.value"
+    class="profile-placeholder">
+    <i class="bi bi-person"></i>
+  </div>
+
+</div>
+
+<input
+  type="text"
+  class="form-control"
+  formControlName="profileImage"
+  placeholder="Paste image URL">
+
+<div
+  *ngIf="f['profileImage'].touched && f['profileImage'].errors"
+  class="text-danger small mt-1">
+  Profile image URL is required.
+</div>
+      </div>
+    </div>
+  </div>
+</div>
